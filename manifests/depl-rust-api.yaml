@@ -17,7 +17,7 @@ spec:
         name: rust-api
         env:
         - name: MONGODB_URI
-          value: "mongodb://admin:secret@my-mongoDB:27017/"
+          value: "mongodb://admin:secret@mongo-svc:27017/"
         - name: REDIS_URI
           value: "redis://my-redis"
         - name: ENABLE_WRITING_HANDLERS
