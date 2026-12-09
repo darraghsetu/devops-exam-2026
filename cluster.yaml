@@ -3,4 +3,9 @@ apiVersion: kind.x-k8s.io/v1alpha4
 nodes:
   - role: control-plane
   - role: worker
+    labels:
+      mongo-data: "true"
+    extraMounts:
+      - hostPath: /workspaces/devops-exam-2026/mongo-data/data
+        containerPath: /mnt/mongo-data
   - role: worker
