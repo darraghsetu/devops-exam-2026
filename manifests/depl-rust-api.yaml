@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rust-api-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rust-api-pod
+  template:
+    metadata:
+      labels:
+        app: rust-api-pod
+    spec:
+      containers:
+      - image: doconnor/rust-api:1.0-amd64
+        name: rust-api
+        env:
+        - name: MONGODB_URI
+          value: "mongodb://admin:secret@my-mongoDB:27017/"
+        - name: REDIS_URI
+          value: "redis://my-redis"
+        - name: ENABLE_WRITING_HANDLERS
+          value: "false"
+        - name: RUST_LOG
+          value: "debug"
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: rust-api-svc
+spec:
+  ports:
+  - port: 9000
+    protocol: TCP
+    targetPort: 9000
+  selector:
+    app: rust-api-pod
