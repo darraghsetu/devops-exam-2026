@@ -6,14 +6,27 @@ spec:
   replicas: 1
   selector:
     matchLabels:
-      app: redis-pod
+      app: my-redis
   template:
     metadata:
       labels:
-        app: redis-pod
+        app: my-redis
     spec:
       containers:
       - image: redis:latest
         name: express
         ports:
         - containerPort: 6379
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-redis
+spec:
+  clusterIP: None
+  ports:
+  - port: 6739
+    protocol: TCP
+    targetPort: 6739
+  selector:
+    app: my-redis
